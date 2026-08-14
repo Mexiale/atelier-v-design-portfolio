@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier V Design — Architecture d'Intérieur • Abidjan</title>
+    <style>
+        /* Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --canvas: #FBFBFA;
+            --card: #FFFFFF;
+            --text-primary: #111111;
+            --text-secondary: #787774;
+            --border: #EAEAEA;
+            --accent-brown: #8B7355;
+            --accent-beige: #E8DCC4;
+            --accent-warm: #F5F1EA;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background-color: var(--canvas);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(139, 115, 85, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: ambientDrift 20s ease-in-out infinite;
+        }
+
+        @keyframes ambientDrift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(10px, -10px); }
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', 'Newsreader', serif;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 56px;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 42px;
+            margin-bottom: 32px;
+            color: var(--text-primary);
+        }
+
+        h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .text-sm {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 96px 0;
+            position: relative;
+        }
+
+        section.alt-bg {
+            background-color: var(--accent-warm);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(251, 251, 250, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--accent-brown);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            transition: color 200ms ease;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 96px;
+        }
+
+        .hero-content {
+            max-width: 680px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-brown);
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+
+        .hero > p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 200ms ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-brown);
+            transform: scale(0.99);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            background-color: var(--accent-warm);
+        }
+
+        /* Stats Row */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+            padding-top: 80px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 44px;
+            font-weight: 600;
+            color: var(--accent-brown);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        /* Approach Section */
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 60px;
+        }
+
+        .approach-item {
+            border: 1px solid var(--border);
+            padding: 40px;
+            background-color: var(--card);
+            border-radius: 8px;
+        }
+
+        .approach-number {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--accent-brown);
+            opacity: 0.3;
+            margin-bottom: 16px;
+        }
+
+        .approach-item h3 {
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        /* Portfolio — Before/After Sliders */
+        .ba-sliders {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .ba-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            margin-top: 20px;
+        }
+
+        .ba-card-text {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .ba-more {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--accent-brown);
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            border-bottom: 1px solid transparent;
+            background: none;
+            padding: 0;
+            font-family: inherit;
+            cursor: pointer;
+            transition: border-color 200ms ease;
+        }
+
+        .ba-more:hover {
+            border-color: var(--accent-brown);
+        }
+
+        .ba-slider {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 8px;
+            overflow: hidden;
+            user-select: none;
+            background: var(--accent-warm);
+        }
+
+        .ba-slider img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .ba-img-before {
+            clip-path: inset(0 50% 0 0);
+        }
+
+        .ba-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: #FFFFFF;
+            transform: translateX(-50%);
+            pointer-events: none;
+            box-shadow: 0 0 6px rgba(0,0,0,0.3);
+        }
+
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            font-size: 14px;
+            color: var(--text-primary);
+            letter-spacing: -2px;
+        }
+
+        .ba-range {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: ew-resize;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .ba-tag {
+            position: absolute;
+            top: 16px;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: rgba(0,0,0,0.55);
+            padding: 6px 12px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .ba-tag-before { left: 16px; }
+        .ba-tag-after { right: 16px; }
+
+        /* Portfolio Grid (finished-only projects) */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .portfolio-item {
+            overflow: hidden;
+            border-radius: 8px;
+            aspect-ratio: 4 / 3;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+            padding: 24px;
+            color: #FFFFFF;
+            opacity: 0;
+            transition: opacity 300ms ease;
+        }
+
+        .portfolio-item:hover .portfolio-item-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .portfolio-item-text {
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.5;
+        }
+
+        .portfolio-item-count {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: rgba(0,0,0,0.55);
+            padding: 5px 10px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.94);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 82vh;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 28px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #FFFFFF;
+            font-size: 14px;
+            letter-spacing: 0.02em;
+        }
+
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #FFFFFF;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 200ms ease;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .lightbox-close {
+            top: 24px;
+            right: 24px;
+        }
+
+        .lightbox-prev {
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-next {
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @media (max-width: 768px) {
+            .ba-sliders {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lightbox-prev, .lightbox-next {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+        }
+
+        /* References Section */
+        .references {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .reference-item {
+            border: 1px solid var(--border);
+            padding: 32px;
+            background-color: var(--card);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .reference-logo {
+            width: 100%;
+            height: 60px;
+            background-color: var(--accent-warm);
+            border-radius: 4px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .reference-item h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .reference-item p {
+            font-size: 13px;
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .contact h2 {
+            margin-bottom: 20px;
+        }
+
+        .contact > p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 600px;
+            margin: 0 auto;
+            margin-top: 60px;
+            text-align: left;
+        }
+
+        .contact-item {
+            border: 1px solid var(--border);
+            padding: 24px;
+            background-color: var(--card);
+            border-radius: 8px;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .contact-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .contact-value a {
+            color: var(--accent-brown);
+            text-decoration: none;
+            transition: opacity 200ms ease;
+        }
+
+        .contact-value a:hover {
+            opacity: 0.7;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 80px;
+        }
+
+        footer a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: opacity 200ms ease;
+        }
+
+        footer a:hover {
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                transform: translateY(24px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-in {
+            animation: slideUp 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 42px; }
+            h2 { font-size: 32px; }
+            h3 { font-size: 20px; }
+
+            nav ul { gap: 20px; }
+            nav a { font-size: 12px; }
+
+            section { padding: 60px 0; }
+            .hero { padding-top: 100px; }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+                margin-top: 60px;
+            }
+
+            .approach-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .references {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+
+            .container { padding: 0 16px; }
+            section { padding: 48px 0; }
+
+            nav ul { gap: 12px; }
+            .hero > p { font-size: 16px; }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">AVD</div>
+            <ul>
+                <li><a href="#approach">Approche</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#references">Références</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-tag">Architecture d'Intérieur • Abidjan</div>
+                <h1>L'architecture d'intérieur de précision</h1>
+                <p>De la conception BIM à la réalisation, nous transformons vos espaces en environnements élégants, fonctionnels et uniques. Chaque projet est pensé dans les moindres détails — plans techniques, rendus photoréalistes et suivi de chantier — pour vous livrer exactement l'intérieur que vous imaginez.</p>
+                <a href="#contact" class="btn">Commencer un projet</a>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Années d'Expérience</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Projets Livrés</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Collaborateurs</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Sur Mesure</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section id="approach" class="alt-bg">
+        <div class="container">
+            <h2>Notre approche</h2>
+            <p>Nous ne nous contentons pas de décorer. Nous concevons.</p>
+            
+            <div class="approach-grid">
+                <div class="approach-item animate-in" style="animation-delay: 0ms;">
+                    <div class="approach-number">01</div>
+                    <h3>Conception</h3>
+                    <p>Plans techniques, modélisation BIM et rendus photoréalistes pour visualiser votre projet avant les travaux.</p>
+                </div>
+                
+                <div class="approach-item animate-in" style="animation-delay: 80ms;">
+                    <div class="approach-number">02</div>
+                    <h3>Rénovation</h3>
+                    <p>Transformation complète de vos espaces existants, du diagnostic à la livraison clé en main.</p>
+                </div>
+                
+                <div class="approach-item animate-in" style="animation-delay: 160ms;">
+                    <div class="approach-number">03</div>
+                    <h3>Aménagement d'espace</h3>
+                    <p>Optimisation des volumes, de la circulation et de la lumière pour un intérieur qui respire.</p>
+                </div>
+                
+                <div class="approach-item animate-in" style="animation-delay: 240ms;">
+                    <div class="approach-number">04</div>
+                    <h3>Suivi de chantier</h3>
+                    <p>Coordination des corps de métier et contrôle qualité jusqu'à la remise des clés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <!-- NOTE: les textes de description ci-dessous sont fictifs / génériques — à personnaliser par Atelier V Design avant envoi final au client. -->
+    <section id="portfolio">
+        <div class="container">
+            <h2>Nos réalisations</h2>
+            <p>Rendus photoréalistes et projets livrés, à Abidjan et au-delà. Faites glisser le curseur pour voir la transformation.</p>
+
+            <div class="ba-sliders">
+                <div>
+                    <div class="ba-slider">
+                        <img src="images/portfolio/taitra-apres.jpg" alt="Bureau Taitra Trade Center - après travaux" class="ba-img-after">
+                        <img src="images/portfolio/taitra-avant.jpg" alt="Bureau Taitra Trade Center - avant travaux" class="ba-img-before">
+                        <div class="ba-divider"></div>
+                        <div class="ba-handle">&#8596;</div>
+                        <span class="ba-tag ba-tag-before">Avant</span>
+                        <span class="ba-tag ba-tag-after">Après</span>
+                        <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Comparer avant / après">
+                    </div>
+                    <div class="ba-card-title">Taitra Trade Center - Abidjan</div>
+                    <p class="ba-card-text">Aménagement complet d'un plateau de bureaux au sein du Taiwan Trade Center à Abidjan : de la structure brute à un espace de travail sobre et représentatif, pensé pour l'accueil de la clientèle professionnelle.</p>
+                    <button type="button" class="ba-more" data-gallery
+                       data-images="images/portfolio/taitra-avant.jpg,images/portfolio/taitra-apres.jpg,images/portfolio/taitra-direction.jpg,images/portfolio/taitra-direction-2.jpg,images/portfolio/taitra-salon.jpg,images/portfolio/taitra-accueil.jpg"
+                       data-captions="Taitra Trade Center — avant travaux|Salle de réunion — après travaux|Bureau de direction|Bureau de direction — vue 2|Espace salon|Accueil & réception">Voir toutes les photos (6)</button>
+                </div>
+
+                <div>
+                    <div class="ba-slider">
+                        <img src="images/portfolio/villa-bar-apres.jpg" alt="Villa privée, espace bar — après travaux" class="ba-img-after">
+                        <img src="images/portfolio/villa-bar-avant.jpg" alt="Villa privée, espace bar — avant travaux" class="ba-img-before">
+                        <div class="ba-divider"></div>
+                        <div class="ba-handle">&#8596;</div>
+                        <span class="ba-tag ba-tag-before">Avant</span>
+                        <span class="ba-tag ba-tag-after">Après</span>
+                        <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Comparer avant / après">
+                    </div>
+                    <div class="ba-card-title">Villa privée - Espace bar & accueil</div>
+                    <p class="ba-card-text">Un espace de réception pensé comme un point de rencontre chaleureux : panneaux bois clair, éclairage linéaire sur mesure et ligne épurée, du gros-œuvre à la livraison.</p>
+                    <button type="button" class="ba-more" data-gallery
+                       data-images="images/portfolio/villa-bar-avant.jpg,images/portfolio/villa-bar-apres.jpg"
+                       data-captions="Espace bar & accueil — chantier|Espace bar & accueil — livré">Voir toutes les photos (2)</button>
+                </div>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-gallery
+                     data-images="images/portfolio/villa-salon-3.jpg,images/portfolio/villa-salon-2.jpg,images/portfolio/villa-salon-1.jpg"
+                     data-captions="Salon principal — coin salon|Salon principal — coin TV|Salon principal — mur-aquarium">
+                    <img src="images/portfolio/villa-salon-3.jpg" alt="Salon principal, villa privée">
+                    <span class="portfolio-item-count">3 photos</span>
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-title">Salon principal - Villa privée</div>
+                        <div class="portfolio-item-text">Mur-aquarium intégré, plafond à liseré lumineux et confort haut de gamme pour les soirées en famille.</div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-gallery
+                     data-images="images/portfolio/cuisine-1.jpg,images/portfolio/cuisine-2.jpg,images/portfolio/cuisine-3.jpg"
+                     data-captions="Cuisine moderne — façade blanche|Cuisine moderne — plan de travail|Cuisine moderne — vue d'ensemble">
+                    <img src="images/portfolio/cuisine-2.jpg" alt="Cuisine moderne équipée">
+                    <span class="portfolio-item-count">3 photos</span>
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-title">Cuisine moderne équipée</div>
+                        <div class="portfolio-item-text">Façades bois et blanc mat, plan de travail en granit et électroménager intégré pour un espace à la fois pratique et élégant.</div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-gallery
+                     data-images="images/portfolio/salle-de-bain.jpg"
+                     data-captions="Salle de bain contemporaine">
+                    <img src="images/portfolio/salle-de-bain.jpg" alt="Salle de bain contemporaine">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-title">Salle de bain design</div>
+                        <div class="portfolio-item-text">Ambiance tout en noir mat, miroir circulaire rétroéclairé et douche à l'italienne pour une atmosphère spa au quotidien.</div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-gallery
+                     data-images="images/portfolio/spa-1.jpg,images/portfolio/spa-2.jpg,images/portfolio/spa-detail.jpg"
+                     data-captions="Cabine de soin — vue d'ensemble|Cabine de soin — éclairage d'ambiance|Mur végétal — détail">
+                    <img src="images/portfolio/spa-1.jpg" alt="Cabine de soin, institut de bien-être">
+                    <span class="portfolio-item-count">3 photos</span>
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-title">Institut de bien-être - Cabine de soin</div>
+                        <div class="portfolio-item-text">Mur végétal suspendu, éclairage doux et matériaux naturels pour une expérience immersive dès l'entrée.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Photo précédente">&#8249;</button>
+        <img src="" alt="" class="lightbox-img" id="lightboxImg">
+        <button class="lightbox-next" id="lightboxNext" aria-label="Photo suivante">&#8250;</button>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <!-- References Section -->
+    <section id="references" class="alt-bg">
+        <div class="container">
+            <h2>Ils nous ont fait confiance</h2>
+            
+            <div class="references">
+                <div class="reference-item">
+                    <div class="reference-logo">Taitra</div>
+                    <h3>Bureau Taitra Abidjan</h3>
+                    <p>Aménagement d'espace professionnel</p>
+                </div>
+                
+                <div class="reference-item">
+                    <div class="reference-logo">Group DMELEC</div>
+                    <h3>Group DMELEC</h3>
+                    <p>Conception d'espaces commerciaux</p>
+                </div>
+                
+                <div class="reference-item">
+                    <div class="reference-logo">CNAICI</div>
+                    <h3>Membre Certifié CNAICI</h3>
+                    <p>Certifié par l'ordre professionnel</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact">
+            <h2>Vous avez un projet ?</h2>
+            <p>Résidentiel ou commercial - parlons-en et donnons vie à votre vision.</p>
+            
+            <a href="mailto:info@ateliervdesign.org" class="btn">Nous contacter</a>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-label">Adresse</span>
+                    <div class="contact-value">
+                        Carrefour Pharmacie ENICA<br>
+                        Cocody, Abidjan<br>
+                        Côte d'Ivoire
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-label">Téléphone</span>
+                    <div class="contact-value">
+                        <a href="tel:+2250501536805">+225 05 01 53 68 05</a><br>
+                        <a href="tel:+2252722281089">+225 27 22 28 10 89</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-label">Email</span>
+                    <div class="contact-value">
+                        <a href="mailto:info@ateliervdesign.org">info@ateliervdesign.org</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-label">Horaires</span>
+                    <div class="contact-value">
+                        Lun - Ven: 8h - 18h<br>
+                        Sam: 9h - 13h<br>
+                        Dim: Fermé
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Atelier V Design - Architecture d'intérieur, Cocody, Abidjan</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = `${index * 80}ms`;
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Before/After sliders
+        document.querySelectorAll('.ba-slider').forEach(slider => {
+            const range = slider.querySelector('.ba-range');
+            const beforeImg = slider.querySelector('.ba-img-before');
+            const divider = slider.querySelector('.ba-divider');
+            const handle = slider.querySelector('.ba-handle');
+
+            function update(val) {
+                beforeImg.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+                divider.style.left = val + '%';
+                handle.style.left = val + '%';
+            }
+
+            range.addEventListener('input', e => update(e.target.value));
+            update(range.value);
+        });
+
+        // Lightbox gallery
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        let currentImages = [];
+        let currentCaptions = [];
+        let currentIndex = 0;
+
+        function showImage() {
+            lightboxImg.src = currentImages[currentIndex];
+            lightboxCaption.textContent = currentCaptions[currentIndex] || '';
+            const multi = currentImages.length > 1;
+            lightboxPrev.style.display = multi ? 'flex' : 'none';
+            lightboxNext.style.display = multi ? 'flex' : 'none';
+        }
+
+        function openLightbox(images, captions, index) {
+            currentImages = images;
+            currentCaptions = captions;
+            currentIndex = index;
+            showImage();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-gallery]').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const images = item.dataset.images.split(',');
+                const captions = (item.dataset.captions || '').split('|');
+                openLightbox(images, captions, 0);
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+            showImage();
+        });
+        lightboxNext.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % currentImages.length;
+            showImage();
+        });
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft' && currentImages.length > 1) {
+                currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+                showImage();
+            }
+            if (e.key === 'ArrowRight' && currentImages.length > 1) {
+                currentIndex = (currentIndex + 1) % currentImages.length;
+                showImage();
+            }
+        });
+    </script>
+</body>
+</html>
